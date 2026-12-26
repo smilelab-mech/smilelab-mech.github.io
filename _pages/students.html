@@ -1,0 +1,65 @@
+---
+layout: lab
+permalink: /students/
+title: 学生
+title_zh: 学生
+title_en: Students
+---
+{% assign base_path = site.baseurl | default: "" %}
+
+<header class="page-hero reveal">
+  <h1><span class="lang-zh">学生</span><span class="lang-en">Students</span></h1>
+  <p>
+    <span class="lang-zh">按博士研究生、硕士研究生和本科生分组展示实验室成员。</span>
+    <span class="lang-en">Lab members are grouped as Ph.D. students, M.S. students, and undergraduates.</span>
+  </p>
+</header>
+
+{% assign groups = "phd,ms,ug" | split: "," %}
+{% for group in groups %}
+  {% if group == "phd" %}
+    {% assign members = site.data.members.phd %}
+    {% assign group_zh = "博士研究生" %}
+    {% assign group_en = "Ph.D. Students" %}
+  {% elsif group == "ms" %}
+    {% assign members = site.data.members.ms %}
+    {% assign group_zh = "硕士研究生" %}
+    {% assign group_en = "M.S. Students" %}
+  {% else %}
+    {% assign members = site.data.members.ug %}
+    {% assign group_zh = "本科生" %}
+    {% assign group_en = "Undergraduate Students" %}
+  {% endif %}
+
+  <section class="members-group reveal">
+    <h2 class="section-title"><span class="lang-zh">{{ group_zh }}</span><span class="lang-en">{{ group_en }}</span></h2>
+    {% if members and members.size > 0 %}
+      <div class="members-grid">
+        {% for member in members %}
+          <article class="member-card">
+            <div class="member-card__photo">
+              {% if member.photo and member.photo != "" %}
+                <img src="{% if member.photo contains '://' %}{{ member.photo }}{% else %}{{ member.photo | prepend: base_path }}{% endif %}" alt="">
+              {% else %}
+                <div class="member-card__photo-empty" aria-hidden="true">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="46" r="22"></circle><path d="M24 104c6-22 22-34 36-34s30 12 36 34"></path></svg>
+                </div>
+              {% endif %}
+            </div>
+            <h3>{% include lab/t.html zh=member.name_zh en=member.name_en %}</h3>
+            <div class="member-card__joined">
+              <span class="lang-zh">加入时间：</span><span class="lang-en">Joined: </span>
+              {% if member.joined and member.joined != "" %}{{ member.joined }}{% else %}<span class="lang-zh">待补充</span><span class="lang-en">To be added</span>{% endif %}
+            </div>
+            <p>{% include lab/t.html zh=member.research_zh en=member.research_en %}</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="lang-zh">成员信息待补充。</span>
+        <span class="lang-en">Member information will be added here.</span>
+      </div>
+    {% endif %}
+  </section>
+{% endfor %}

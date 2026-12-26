@@ -1,0 +1,17 @@
+# Research projects. The homepage news panel reads the latest items from here and from events.yml.
+overview_zh: ""
+overview_en: ""
+
+items: []
+# Example:
+# - id: project-1
+#   date: 2026-01-15
+#   image: "/images/projects/project-1.jpg"
+#   name_zh: "项目名称"
+#   name_en: "Project title"
+#   venue: "IEEE 2025"
+#   summary_zh: "1-2 句项目概况。"
+#   summary_en: "One or two sentences describing the project."
+#   paper_url: "https://example.com/paper"
+#   pdf_url: "/files/project-1.pdf"
+#   code_url: "https://github.com/example/repo"

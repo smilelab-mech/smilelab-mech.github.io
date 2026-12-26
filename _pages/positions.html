@@ -1,0 +1,60 @@
+---
+layout: lab
+permalink: /positions/
+title: 公开招生
+title_zh: 公开招生
+title_en: Open Positions
+---
+{% assign pos = site.data.positions %}
+
+<header class="page-hero reveal">
+  <h1><span class="lang-zh">公开招生</span><span class="lang-en">Open Positions</span></h1>
+  <p>{% include lab/t.html zh=pos.overview_zh en=pos.overview_en %}</p>
+  <p style="margin-top:10px;">{% include lab/t.html zh=pos.welcome_zh en=pos.welcome_en %}</p>
+</header>
+
+<article class="panel positions-block reveal">
+  <h2><span class="lang-zh">1. 实验室主要工作</span><span class="lang-en">1. Lab Work</span></h2>
+  <p>{% include lab/t.html zh=pos.work_zh en=pos.work_en %}</p>
+</article>
+
+<article class="panel positions-block reveal reveal-delay-1">
+  <h2><span class="lang-zh">2. 招收学生与要求</span><span class="lang-en">2. Openings and Requirements</span></h2>
+  <h3><span class="lang-zh">硕士研究生</span><span class="lang-en">M.S. Students</span></h3>
+  {% if pos.ms_requirements and pos.ms_requirements.size > 0 %}
+    <ul class="plain-list">
+      {% for item in pos.ms_requirements %}
+        <li>{% include lab/t.html zh=item.zh en=item.en %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="meta-line"><span class="lang-zh">要求待补充。</span><span class="lang-en">Requirements will be added here.</span></p>
+  {% endif %}
+
+  <h3 style="margin-top:22px;"><span class="lang-zh">博士研究生</span><span class="lang-en">Ph.D. Students</span></h3>
+  {% if pos.phd_requirements and pos.phd_requirements.size > 0 %}
+    <ul class="plain-list">
+      {% for item in pos.phd_requirements %}
+        <li>{% include lab/t.html zh=item.zh en=item.en %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="meta-line"><span class="lang-zh">要求待补充。</span><span class="lang-en">Requirements will be added here.</span></p>
+  {% endif %}
+</article>
+
+<article class="panel positions-block reveal reveal-delay-2">
+  <h2><span class="lang-zh">3. 如何申请</span><span class="lang-en">3. How to Apply</span></h2>
+  <p>{% include lab/t.html zh=pos.apply_zh en=pos.apply_en %}</p>
+  {% if pos.apply_email and pos.apply_email != "" %}
+    <p style="margin-top:10px;"><a href="mailto:{{ pos.apply_email }}">{{ pos.apply_email }}</a></p>
+  {% endif %}
+</article>
+
+<article class="panel positions-block reveal reveal-delay-3">
+  <h2><span class="lang-zh">4. 实验室位置</span><span class="lang-en">4. Lab Location</span></h2>
+  <p>{% include lab/t.html zh=pos.location_zh en=pos.location_en %}</p>
+  {% if pos.location_detail_zh != "" or pos.location_detail_en != "" %}
+    <p style="margin-top:10px;">{% include lab/t.html zh=pos.location_detail_zh en=pos.location_detail_en %}</p>
+  {% endif %}
+</article>

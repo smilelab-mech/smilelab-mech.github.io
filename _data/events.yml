@@ -1,0 +1,19 @@
+# Talks and tutorials. The homepage news panel also reads the latest items from here.
+talks: []
+tutorials: []
+# Example:
+# - id: talk-1
+#   date: 2026-01-21
+#   title_zh: "讲座标题"
+#   title_en: "Talk title"
+#   event_zh: "具体活动"
+#   event_en: "Event name"
+#   location_zh: "地点"
+#   location_en: "Location"
+#   time_zh: "2026年1月21日"
+#   time_en: "January 21, 2026"
+#   detail_zh: ""
+#   detail_en: ""
+#   url: "https://example.com/recording"
+#   url_label_zh: "记录"
+#   url_label_en: "Recording"

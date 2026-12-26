@@ -1,0 +1,40 @@
+{% assign base_path = site.baseurl | default: "" %}
+{% assign pi = site.data.lab.pi %}
+<aside class="pi-card reveal">
+  <div class="pi-card__photo">
+    {% if pi.photo and pi.photo != "" %}
+      <img src="{% if pi.photo contains '://' %}{{ pi.photo }}{% else %}{{ pi.photo | prepend: base_path }}{% endif %}" alt="{% if pi.name_zh != '' %}{{ pi.name_zh }}{% else %}{{ pi.name_en }}{% endif %}">
+    {% else %}
+      <div class="pi-card__photo-empty" aria-hidden="true">
+        <svg viewBox="0 0 120 120" role="img">
+          <circle cx="60" cy="46" r="22"></circle>
+          <path d="M24 104c6-22 22-34 36-34s30 12 36 34"></path>
+        </svg>
+      </div>
+    {% endif %}
+  </div>
+  <h1 class="pi-card__name">{% include lab/t.html zh=pi.name_zh en=pi.name_en %}</h1>
+  <p class="pi-card__title">{% include lab/t.html zh=pi.title_zh en=pi.title_en %}</p>
+  <ul class="pi-card__meta">
+    <li>
+      <span class="pi-card__label"><span class="lang-zh">工作地点</span><span class="lang-en">Location</span></span>
+      <span>{% include lab/t.html zh=pi.location_zh en=pi.location_en %}</span>
+      {% if pi.workplace_zh != "" or pi.workplace_en != "" %}
+        <span class="pi-card__sub">{% include lab/t.html zh=pi.workplace_zh en=pi.workplace_en %}</span>
+      {% endif %}
+    </li>
+    <li>
+      <span class="pi-card__label"><span class="lang-zh">联系方式</span><span class="lang-en">Contact</span></span>
+      {% if pi.email and pi.email != "" %}
+        <a href="mailto:{{ pi.email }}">{{ pi.email }}</a>
+      {% elsif pi.phone and pi.phone != "" %}
+        <span>{{ pi.phone }}</span>
+      {% else %}
+        <span>{% include lab/t.html zh=pi.contact_zh en=pi.contact_en %}</span>
+      {% endif %}
+      {% if pi.email and pi.email != "" and pi.phone and pi.phone != "" %}
+        <span class="pi-card__sub">{{ pi.phone }}</span>
+      {% endif %}
+    </li>
+  </ul>
+</aside>

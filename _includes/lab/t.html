@@ -1,0 +1,10 @@
+{% assign zh = include.zh | default: "" | strip %}
+{% assign en = include.en | default: "" | strip %}
+{% if zh == "" and en == "" %}
+  {% if include.optional %}
+  {% else %}
+    <span class="lang-zh">待补充</span><span class="lang-en">To be added</span>
+  {% endif %}
+{% else %}
+  <span class="lang-zh">{{ zh | default: en }}</span><span class="lang-en">{{ en | default: zh }}</span>
+{% endif %}

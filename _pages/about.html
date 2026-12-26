@@ -1,0 +1,83 @@
+---
+layout: lab
+permalink: /
+title: 主页
+title_zh: 主页
+title_en: Home
+body_class: page-home
+redirect_from:
+  - /about/
+  - /about.html
+---
+{% assign lab = site.data.lab %}
+
+<div class="home-grid">
+  {% include lab/pi.html %}
+
+  <section class="home-main">
+    <article class="panel reveal">
+      <h2><span class="lang-zh">实验室总体介绍</span><span class="lang-en">About the Lab</span></h2>
+      <p>{% include lab/t.html zh=lab.home.intro_zh en=lab.home.intro_en %}</p>
+    </article>
+
+    <article class="panel reveal reveal-delay-1" id="research">
+      <h2><span class="lang-zh">研究重点</span><span class="lang-en">Research Focus</span></h2>
+      <p class="lead">{% include lab/t.html zh=lab.home.research_lead_zh en=lab.home.research_lead_en %}</p>
+
+      <div class="direction-grid">
+        {% for direction in lab.directions %}
+          <button class="direction-card" type="button" data-direction="{{ direction.id }}" aria-expanded="false" aria-controls="direction-{{ direction.id }}">
+            <span class="direction-card__index">{{ direction.id | upcase }}</span>
+            <h3>{% include lab/t.html zh=direction.name_zh en=direction.name_en %}</h3>
+            <p>{% include lab/t.html zh=direction.overview_zh en=direction.overview_en %}</p>
+          </button>
+        {% endfor %}
+      </div>
+
+      {% for direction in lab.directions %}
+        <div class="direction-detail" id="direction-{{ direction.id }}">
+          <div class="direction-detail__inner">
+            <div class="direction-panel">
+              <h3>{% include lab/t.html zh=direction.name_zh en=direction.name_en %}</h3>
+              <p>{% include lab/t.html zh=direction.overview_zh en=direction.overview_en %}</p>
+
+              <h4 style="margin:18px 0 0;"><span class="lang-zh">研究难点</span><span class="lang-en">Challenges</span></h4>
+              <ul class="challenge-list">
+                {% for challenge in direction.challenges %}
+                  <li>
+                    <span class="challenge-key">{{ challenge.key }}.</span>
+                    <strong>{% include lab/t.html zh=challenge.title_zh en=challenge.title_en %}</strong>
+                    <div>{% include lab/t.html zh=challenge.detail_zh en=challenge.detail_en %}</div>
+                  </li>
+                {% endfor %}
+              </ul>
+
+              <h4 style="margin:18px 0 0;"><span class="lang-zh">实验室成果</span><span class="lang-en">Lab Outcomes</span></h4>
+              {% if direction.outcomes and direction.outcomes.size > 0 %}
+                <ul class="outcome-list">
+                  {% for outcome in direction.outcomes %}
+                    <li>
+                      {% if outcome.url and outcome.url != "" %}
+                        <a href="{{ outcome.url }}">{% include lab/t.html zh=outcome.name_zh en=outcome.name_en %}</a>
+                      {% else %}
+                        {% include lab/t.html zh=outcome.name_zh en=outcome.name_en %}
+                      {% endif %}
+                      <span class="outcome-type">{% include lab/t.html zh=outcome.type_zh en=outcome.type_en %}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p class="meta-line" style="margin-top:10px;">
+                  <span class="lang-zh">成果将以名称、类型和链接的形式列出。</span>
+                  <span class="lang-en">Outcomes will be listed with name, type, and link.</span>
+                </p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </article>
+  </section>
+
+  {% include lab/news.html %}
+</div>

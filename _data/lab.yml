@@ -1,0 +1,115 @@
+# SMILE Lab site content.
+# Leave a field empty ("") when the material is not ready yet.
+# The website will show a bilingual placeholder instead of sample text.
+
+site:
+  name_zh: "SMILE Lab"
+  name_en: "SMILE Lab"
+  tagline_zh: ""
+  tagline_en: ""
+
+pi:
+  photo: ""          # Example: /images/pi.jpg  — keep circular crop on the homepage
+  name_zh: ""
+  name_en: ""
+  title_zh: ""
+  title_en: ""
+  location_zh: ""
+  location_en: ""
+  workplace_zh: ""
+  workplace_en: ""
+  email: ""
+  phone: ""
+  contact_zh: ""
+  contact_en: ""
+
+home:
+  intro_zh: ""
+  intro_en: ""
+  research_lead_zh: "实验室主要聚焦于 A、B、C 三个方向。可以点击下方任意一个方向，查看详细的研究内容、研究难点以及实验室发表的相关成果。"
+  research_lead_en: "The lab focuses on three directions: A, B, and C. Select any direction below to view the research content, key challenges, and related lab outcomes."
+
+directions:
+  - id: a
+    name_zh: "研究方向 A"
+    name_en: "Research Direction A"
+    overview_zh: ""
+    overview_en: ""
+    challenges:
+      - key: a
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: b
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: c
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: d
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+    outcomes: []
+
+  - id: b
+    name_zh: "研究方向 B"
+    name_en: "Research Direction B"
+    overview_zh: ""
+    overview_en: ""
+    challenges:
+      - key: a
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: b
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: c
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: d
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+    outcomes: []
+
+  - id: c
+    name_zh: "研究方向 C"
+    name_en: "Research Direction C"
+    overview_zh: ""
+    overview_en: ""
+    challenges:
+      - key: a
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: b
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: c
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+      - key: d
+        title_zh: ""
+        title_en: ""
+        detail_zh: ""
+        detail_en: ""
+    outcomes: []

@@ -1,0 +1,14 @@
+# Courses offered by the lab.
+courses: []
+# Example:
+# - id: course-1
+#   name_zh: "面向科学发现的机器学习导论 (CS 810-E)"
+#   name_en: "Introduction to ML for Scientific Discovery (CS 810-E)"
+#   role_zh: "主讲人"
+#   role_en: "Instructor"
+#   place_zh: "具体教学位置"
+#   place_en: "Department / Institute"
+#   location_zh: "地点"
+#   location_en: "City, Region"
+#   term_zh: "2026 年春季"
+#   term_en: "Spring 2026"

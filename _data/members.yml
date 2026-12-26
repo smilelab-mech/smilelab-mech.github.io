@@ -1,0 +1,12 @@
+# Students. Add one item per student. Leave photo empty until a portrait is available.
+# Example:
+# - name_zh: "张三"
+#   name_en: "San Zhang"
+#   photo: "/images/members/zhangsan.jpg"
+#   joined: "2024-09"
+#   research_zh: "研究方向或成果，1-2 句。"
+#   research_en: "One or two sentences on research interests or outcomes."
+
+phd: []
+ms: []
+ug: []

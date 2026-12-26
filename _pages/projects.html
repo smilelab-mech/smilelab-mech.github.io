@@ -1,0 +1,51 @@
+---
+layout: lab
+permalink: /projects/
+title: 项目
+title_zh: 项目
+title_en: Projects
+---
+{% assign base_path = site.baseurl | default: "" %}
+{% assign projects = site.data.projects %}
+
+<header class="page-hero reveal">
+  <h1><span class="lang-zh">项目</span><span class="lang-en">Projects</span></h1>
+  <p>{% include lab/t.html zh=projects.overview_zh en=projects.overview_en %}</p>
+</header>
+
+{% if projects.items and projects.items.size > 0 %}
+  <div class="project-list">
+    {% for project in projects.items %}
+      <article class="project-card reveal" id="{{ project.id }}">
+        <div class="project-card__media">
+          {% if project.image and project.image != "" %}
+            <img src="{% if project.image contains '://' %}{{ project.image }}{% else %}{{ project.image | prepend: base_path }}{% endif %}" alt="">
+          {% endif %}
+        </div>
+        <div class="project-card__body">
+          {% if project.venue and project.venue != "" %}
+            <span class="project-card__venue">{{ project.venue }}</span>
+          {% endif %}
+          <h2>{% include lab/t.html zh=project.name_zh en=project.name_en %}</h2>
+          <p>{% include lab/t.html zh=project.summary_zh en=project.summary_en %}</p>
+          <div class="link-row">
+            {% if project.paper_url and project.paper_url != "" %}
+              <a class="btn" href="{{ project.paper_url }}"><span class="lang-zh">论文 / 期刊原文</span><span class="lang-en">Paper / Journal</span></a>
+            {% endif %}
+            {% if project.pdf_url and project.pdf_url != "" %}
+              <a class="btn btn--ghost" href="{% if project.pdf_url contains '://' %}{{ project.pdf_url }}{% else %}{{ project.pdf_url | prepend: base_path }}{% endif %}"><span class="lang-zh">PDF</span><span class="lang-en">PDF</span></a>
+            {% endif %}
+            {% if project.code_url and project.code_url != "" %}
+              <a class="btn btn--ghost" href="{{ project.code_url }}"><span class="lang-zh">相关代码</span><span class="lang-en">Code</span></a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state reveal">
+    <span class="lang-zh">研究项目待补充。每个项目将包含图片、名称、原文链接、PDF，以及可选的代码链接。</span>
+    <span class="lang-en">Projects will be added here with an image, title, paper link, PDF, and optional code link.</span>
+  </div>
+{% endif %}

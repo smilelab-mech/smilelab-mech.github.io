@@ -1,0 +1,24 @@
+# Open positions page.
+overview_zh: ""
+overview_en: ""
+welcome_zh: "欢迎对实验室研究感兴趣的同学参与。"
+welcome_en: "Students interested in the lab's research are welcome to get in touch."
+
+work_zh: ""
+work_en: ""
+
+ms_requirements: []
+phd_requirements: []
+# Example:
+# ms_requirements:
+#   - zh: "要求说明"
+#     en: "Requirement"
+
+apply_zh: ""
+apply_en: ""
+apply_email: ""
+
+location_zh: ""
+location_en: ""
+location_detail_zh: ""
+location_detail_en: ""

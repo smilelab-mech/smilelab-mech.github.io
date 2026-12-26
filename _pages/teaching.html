@@ -1,12 +1,37 @@
 ---
-layout: archive
-title: "Teaching"
+layout: lab
 permalink: /teaching/
-author_profile: true
+title: 开设课程
+title_zh: 开设课程
+title_en: Teaching
 ---
+<header class="page-hero reveal">
+  <h1><span class="lang-zh">开设课程</span><span class="lang-en">Teaching</span></h1>
+  <p>
+    <span class="lang-zh">列出课程名称、职务、教学位置、地点与开设学期。</span>
+    <span class="lang-en">Courses are listed with title, role, teaching location, and term.</span>
+  </p>
+</header>
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% if site.data.teaching.courses and site.data.teaching.courses.size > 0 %}
+  <div class="course-list">
+    {% for course in site.data.teaching.courses %}
+      <article class="course-card reveal" id="{{ course.id }}">
+        <h2>{% include lab/t.html zh=course.name_zh en=course.name_en %}</h2>
+        <p class="course-card__meta">
+          {% include lab/t.html zh=course.role_zh en=course.role_en %}
+          ·
+          {% include lab/t.html zh=course.place_zh en=course.place_en %}
+          ·
+          {% include lab/t.html zh=course.location_zh en=course.location_en %}
+        </p>
+        <p class="meta-line" style="margin-top:8px;">{% include lab/t.html zh=course.term_zh en=course.term_en %}</p>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state reveal">
+    <span class="lang-zh">课程信息待补充。</span>
+    <span class="lang-en">Course information will be added here.</span>
+  </div>
+{% endif %}

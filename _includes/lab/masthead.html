@@ -1,0 +1,37 @@
+{% assign base_path = site.baseurl | default: "" %}
+<header class="lab-nav" id="lab-nav">
+  <div class="lab-nav__inner">
+    <a class="lab-nav__brand" href="{{ base_path }}/">
+      <span class="lab-nav__mark" aria-hidden="true"></span>
+      <span>{% include lab/t.html zh=site.data.lab.site.name_zh en=site.data.lab.site.name_en %}</span>
+    </a>
+
+    <button class="lab-nav__burger" type="button" aria-expanded="false" aria-controls="lab-nav-menu" data-nav-toggle>
+      <span></span><span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="lab-nav__menu" id="lab-nav-menu" aria-label="Primary">
+      <ul>
+        {% for link in site.data.navigation.main %}
+          {% assign current = false %}
+          {% if link.url == "/" %}
+            {% if page.url == "/" or page.url == "/index.html" %}{% assign current = true %}{% endif %}
+          {% elsif page.url contains link.url %}
+            {% assign current = true %}
+          {% endif %}
+          <li>
+            <a href="{{ base_path }}{{ link.url }}" class="{% if current %}is-active{% endif %}">
+              {% include lab/t.html zh=link.title_zh en=link.title_en %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <button class="lab-lang" type="button" data-lang-toggle aria-label="Switch language">
+        <span class="lab-lang__zh">中</span>
+        <span class="lab-lang__sep">/</span>
+        <span class="lab-lang__en">English</span>
+      </button>
+    </nav>
+  </div>
+</header>

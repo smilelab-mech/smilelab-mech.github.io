@@ -1,0 +1,51 @@
+{% assign base_path = site.baseurl | default: "" %}
+{% assign project_count = site.data.projects.items | size %}
+{% assign talk_count = site.data.events.talks | size %}
+{% assign tutorial_count = site.data.events.tutorials | size %}
+{% assign news_count = project_count | plus: talk_count | plus: tutorial_count %}
+
+<aside class="news-card reveal reveal-delay-2">
+  <h2><span class="lang-zh">实验室近况</span><span class="lang-en">Lab Updates</span></h2>
+  {% if news_count > 0 %}
+    <ul class="news-list" data-news-list>
+      {% for item in site.data.projects.items %}
+        <li data-news-item data-date="{{ item.date }}">
+          <a href="{{ '/projects/' | prepend: base_path }}{% if item.id %}#{{ item.id }}{% endif %}">
+            <div class="news-kicker">
+              <span><span class="lang-zh">项目</span><span class="lang-en">Project</span></span>
+              {% if item.date %}<time>{{ item.date }}</time>{% endif %}
+            </div>
+            <p class="news-title">{% include lab/t.html zh=item.name_zh en=item.name_en %}</p>
+          </a>
+        </li>
+      {% endfor %}
+      {% for item in site.data.events.talks %}
+        <li data-news-item data-date="{{ item.date }}">
+          <a href="{{ '/talks/' | prepend: base_path }}{% if item.id %}#{{ item.id }}{% endif %}">
+            <div class="news-kicker">
+              <span><span class="lang-zh">讲座</span><span class="lang-en">Talk</span></span>
+              {% if item.date %}<time>{{ item.date }}</time>{% endif %}
+            </div>
+            <p class="news-title">{% include lab/t.html zh=item.title_zh en=item.title_en %}</p>
+          </a>
+        </li>
+      {% endfor %}
+      {% for item in site.data.events.tutorials %}
+        <li data-news-item data-date="{{ item.date }}">
+          <a href="{{ '/talks/' | prepend: base_path }}{% if item.id %}#{{ item.id }}{% endif %}">
+            <div class="news-kicker">
+              <span><span class="lang-zh">教程</span><span class="lang-en">Tutorial</span></span>
+              {% if item.date %}<time>{{ item.date }}</time>{% endif %}
+            </div>
+            <p class="news-title">{% include lab/t.html zh=item.title_zh en=item.title_en %}</p>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state" style="box-shadow:none;border:0;padding:8px 0 16px;text-align:left;">
+      <span class="lang-zh">项目与讲座更新后，将在此展示最新条目。</span>
+      <span class="lang-en">Latest project and talk updates will appear here once they are added.</span>
+    </div>
+  {% endif %}
+</aside>

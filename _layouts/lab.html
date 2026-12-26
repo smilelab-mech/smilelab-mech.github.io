@@ -1,0 +1,32 @@
+---
+layout: compress
+---
+{% assign base_path = site.baseurl | default: "" %}
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title_zh | default: page.title | default: site.title }} · {{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <link rel="icon" href="{{ base_path }}/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ base_path }}/assets/css/lab.css">
+    <script>
+      (function () {
+        try {
+          var lang = localStorage.getItem("smilelab-lang") || "zh";
+          document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="lab-body{% if page.body_class %} {{ page.body_class }}{% endif %}" data-title-zh="{{ page.title_zh | default: page.title | escape }}" data-title-en="{{ page.title_en | default: page.title | escape }}" data-site-zh="{{ site.data.lab.site.name_zh | escape }}" data-site-en="{{ site.data.lab.site.name_en | escape }}">
+    {% include lab/masthead.html %}
+    <main id="main" class="lab-main">
+      {{ content }}
+    </main>
+    {% include lab/footer.html %}
+    <script src="{{ site.baseurl }}/assets/js/lab.js" defer></script>
+  </body>
+</html>

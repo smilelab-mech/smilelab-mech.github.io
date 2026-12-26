@@ -1,16 +1,71 @@
 ---
-layout: archive
-title: "Talks and presentations"
+layout: lab
 permalink: /talks/
-author_profile: true
+title: 讲座与会议
+title_zh: 讲座与会议
+title_en: Talks and Tutorials
 ---
+<header class="page-hero reveal">
+  <h1><span class="lang-zh">讲座与会议</span><span class="lang-en">Talks and Tutorials</span></h1>
+  <p>
+    <span class="lang-zh">按讲座与教程分类列出标题、活动、地点和时间。</span>
+    <span class="lang-en">Talks and tutorials are listed with title, event, location, and time.</span>
+  </p>
+</header>
 
-{% if site.talkmap_link == true %}
+{% assign groups = "talks,tutorials" | split: "," %}
+{% for group in groups %}
+  {% if group == "talks" %}
+    {% assign entries = site.data.events.talks %}
+  {% else %}
+    {% assign entries = site.data.events.tutorials %}
+  {% endif %}
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
+  <section class="event-group reveal">
+    <h2 class="section-title">
+      {% if group == "talks" %}
+        <span class="lang-zh">讲座</span><span class="lang-en">Talks</span>
+      {% else %}
+        <span class="lang-zh">教程</span><span class="lang-en">Tutorials</span>
+      {% endif %}
+    </h2>
+    {% if entries and entries.size > 0 %}
+      <div class="event-list">
+        {% for item in entries %}
+          <article class="event-card" id="{{ item.id }}">
+            <div class="event-card__title">
+              <h2>{% include lab/t.html zh=item.title_zh en=item.title_en %}</h2>
+              {% if item.url and item.url != "" %}
+                <a href="{{ item.url }}">[{% include lab/t.html zh=item.url_label_zh en=item.url_label_en %}]</a>
+              {% endif %}
+            </div>
+            <p class="event-card__meta">
+              {% include lab/t.html zh=item.event_zh en=item.event_en %}
+              ·
+              {% include lab/t.html zh=item.location_zh en=item.location_en %}
+              ·
+              {% if item.time_zh != "" or item.time_en != "" %}
+                {% include lab/t.html zh=item.time_zh en=item.time_en %}
+              {% elsif item.date %}
+                {{ item.date }}
+              {% else %}
+                {% include lab/t.html zh="" en="" %}
+              {% endif %}
+            </p>
+            {% if item.detail_zh != "" or item.detail_en != "" %}
+              <details class="event-more">
+                <summary><span class="lang-zh">详细内容</span><span class="lang-en">Details</span></summary>
+                <p>{% include lab/t.html zh=item.detail_zh en=item.detail_en %}</p>
+              </details>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="lang-zh">条目待补充。</span>
+        <span class="lang-en">Entries will be added here.</span>
+      </div>
+    {% endif %}
+  </section>
 {% endfor %}
